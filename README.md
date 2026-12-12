@@ -4,13 +4,6 @@
   <strong>Investigating how structured data corruption affects retrieval reliability and downstream question answering.</strong>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Project-Research-blue" />
-  <img src="https://img.shields.io/badge/Domain-Information%20Retrieval-purple" />
-  <img src="https://img.shields.io/badge/Focus-Structured%20Corruption-green" />
-  <img src="https://img.shields.io/badge/Language-Python-yellow" />
-</p>
-
 ---
 
 ## Overview
