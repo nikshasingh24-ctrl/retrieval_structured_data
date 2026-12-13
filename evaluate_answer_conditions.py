@@ -1,4 +1,3 @@
-
 import json
 import re
 from pathlib import Path
@@ -122,6 +121,7 @@ def evaluate_condition(name, report_dir, suffix, questions):
 
     report_hits = 0
     exact_answers = 0
+    strict_correct = 0
     missing_test_rows = 0
     details = []
 
@@ -137,17 +137,8 @@ def evaluate_condition(name, report_dir, suffix, questions):
 
         metrics[field]["total"] += 1
 
-        # Weighted query: emphasize report identity and test name.
-        weighted_query = (
-            f"{item['report_id']} "
-            f"{item['report_id']} "
-            f"{item['report_id']} "
-            f"{item['test_name']} "
-            f"{item['question']}"
-        )
-
         retrieved = retriever.retrieve(
-            weighted_query,
+            item["question"],
             top_k=1
         )
 
@@ -217,6 +208,9 @@ def evaluate_condition(name, report_dir, suffix, questions):
             metrics[field]["correct"] += 1
             exact_answers += 1
 
+        if report_correct and is_correct:
+            strict_correct += 1
+
         details.append({
             "question_id": item["question_id"],
             "expected_report": expected_report,
@@ -259,6 +253,14 @@ def evaluate_condition(name, report_dir, suffix, questions):
             2
         ) if total else 0,
 
+        "right_report_and_answer": round(
+            strict_correct / total * 100,
+            2
+        ) if total else 0,
+
+        "wrong_answer_despite_right_report":
+            f"{report_hits - strict_correct} of {report_hits}",
+
         "missing_test_rows": missing_test_rows,
 
         "field_results": field_results,
@@ -278,7 +280,7 @@ def main():
     all_results = []
 
     print("=" * 65)
-    print("WEIGHTED QUERY: END-TO-END EVALUATION")
+    print("END-TO-END EVALUATION")
     print("=" * 65)
 
     for name, (report_dir, suffix) in CONDITIONS.items():
@@ -305,6 +307,16 @@ def main():
         )
 
         print(
+            f"Right report AND right answer: "
+            f"{result['right_report_and_answer']}%"
+        )
+
+        print(
+            f"Wrong answer despite right report: "
+            f"{result['wrong_answer_despite_right_report']}"
+        )
+
+        print(
             f"Missing test rows: "
             f"{result['missing_test_rows']}"
         )
@@ -317,7 +329,7 @@ def main():
                 f"({values['correct']}/{values['total']})"
             )
 
-    output_file = BASE_DIR / "weighted_end_to_end_results.json"
+    output_file = BASE_DIR / "end_to_end_results.json"
 
     with open(output_file, "w", encoding="utf-8") as file:
         json.dump(all_results, file, indent=4)
