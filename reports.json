@@ -1,0 +1,111 @@
+[
+    {
+        "report_id": "R001",
+        "tests": [
+            {
+                "test_name": "Hemoglobin",
+                "value": 13.5,
+                "unit": "g/dL",
+                "reference_range": "12.0-16.0",
+                "abnormal_flag": "Normal"
+            },
+            {
+                "test_name": "White Blood Cell Count",
+                "value": 7200,
+                "unit": "cells/uL",
+                "reference_range": "4000-11000",
+                "abnormal_flag": "Normal"
+            },
+            {
+                "test_name": "Platelet Count",
+                "value": 250000,
+                "unit": "cells/uL",
+                "reference_range": "150000-450000",
+                "abnormal_flag": "Normal"
+            }
+        ]
+    },
+    {
+        "report_id": "R002",
+        "tests": [
+            {
+                "test_name": "Glucose",
+                "value": 92,
+                "unit": "mg/dL",
+                "reference_range": "70-99",
+                "abnormal_flag": "Normal"
+            },
+            {
+                "test_name": "Creatinine",
+                "value": 0.9,
+                "unit": "mg/dL",
+                "reference_range": "0.6-1.2",
+                "abnormal_flag": "Normal"
+            },
+            {
+                "test_name": "Urea",
+                "value": 28,
+                "unit": "mg/dL",
+                "reference_range": "15-40",
+                "abnormal_flag": "Normal"
+            }
+        ]
+    },
+    {
+        "report_id": "R003",
+        "tests": [
+            {
+                "test_name": "Sodium",
+                "value": 140,
+                "unit": "mmol/L",
+                "reference_range": "135-145",
+                "abnormal_flag": "Normal"
+            },
+            {
+                "test_name": "Potassium",
+                "value": 4.2,
+                "unit": "mmol/L",
+                "reference_range": "3.5-5.1",
+                "abnormal_flag": "Normal"
+            }
+        ]
+    },
+    {
+        "report_id": "R004",
+        "tests": [
+            {
+                "test_name": "Total Cholesterol",
+                "value": 185,
+                "unit": "mg/dL",
+                "reference_range": "Less than 200",
+                "abnormal_flag": "Normal"
+            },
+            {
+                "test_name": "HDL Cholesterol",
+                "value": 55,
+                "unit": "mg/dL",
+                "reference_range": "Greater than 40",
+                "abnormal_flag": "Normal"
+            }
+        ]
+    },
+    {
+        "report_id": "R005",
+        "tests": [
+            {
+                "test_name": "Calcium",
+                "value": 9.4,
+                "unit": "mg/dL",
+                "reference_range": "8.5-10.5",
+                "abnormal_flag": "Normal"
+            },
+            {
+                "test_name": "Albumin",
+                "value": 4.2,
+                "unit": "g/dL",
+                "reference_range": "3.5-5.0",
+                "abnormal_flag": "Normal"
+            }
+        ]
+    }
+]
