@@ -10,8 +10,7 @@ from src.retrieval.tfidf_retriever import TfidfRetriever
 BASE_DIR = Path(__file__).resolve().parent
 QA_FILE = BASE_DIR / "data" / "qa_dataset.json"
 
-# Start with Clean only.
-# Add the other conditions after checking the clean baseline.
+# starting with clean reports 
 CONDITIONS = {
     "Clean": (BASE_DIR / "extracted_clean", ""),
     "Character": (BASE_DIR / "data" / "corrupted", "_corrupted"),
